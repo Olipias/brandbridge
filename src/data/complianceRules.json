@@ -1,0 +1,139 @@
+[
+  {
+    "id": "DEMO-HK-SUGAR-01",
+    "name": "「0糖 / 无糖」营养数值红线核验",
+    "category": "nutrition_claim",
+    "severity": "high",
+    "verificationStatus": "demo_unverified",
+    "verificationLabel": "待核实演示规则",
+    "referenceNote": "参考香港《食物及药物(成分组合及标签)规例》第132W章营养声称演示口径（上线前须由合资格顾问复核）。",
+    "description": "当商品名称或营销文案宣称「0糖 / 零糖 / 无糖」时，每 100ml 或 100g 实测含糖量必须 ≤ 0.5g；若超出阈值或糖含量缺失，必须拦截并修改宣称或补充检测数据。",
+    "allowManualConfirmDismissal": true,
+    "thresholds": {
+      "liquidMax": 0.5,
+      "solidMax": 0.5,
+      "unit": "g"
+    },
+    "triggerKeywords": ["0糖", "零糖", "无糖", "無糖", "0 sugar", "sugar free"]
+  },
+  {
+    "id": "DEMO-HK-FAT-01",
+    "name": "「低脂」营养数值红线核验",
+    "category": "nutrition_claim",
+    "severity": "high",
+    "verificationStatus": "demo_unverified",
+    "verificationLabel": "待核实演示规则",
+    "referenceNote": "参考香港预包装食品液体低脂（≤1.5g/100ml）及固体低脂（≤3.0g/100g）演示阈值（待法务核实）。",
+    "description": "当营销文案宣称「低脂 / 轻脂」时，液体饮品总脂肪需 ≤ 1.5g/100ml，固体食品需 ≤ 3.0g/100g。",
+    "allowManualConfirmDismissal": true,
+    "thresholds": {
+      "liquidMax": 1.5,
+      "solidMax": 3.0,
+      "unit": "g"
+    },
+    "triggerKeywords": ["低脂", "轻脂", "輕脂", "low fat"]
+  },
+  {
+    "id": "DEMO-HK-NUTR-1P7",
+    "name": "香港「1+7」营养标签数据完整性检查",
+    "category": "nutrition_completeness",
+    "severity": "missing_fact",
+    "verificationStatus": "demo_unverified",
+    "verificationLabel": "待核实演示规则",
+    "referenceNote": "参考内地 1+4 与香港 1+7（能量、蛋白质、总脂肪、饱和脂肪、反式脂肪、碳水化合物、糖、钠）差异演示口径（待核实）。",
+    "description": "检测 8 项营养数值是否完整。缺失项属于未补充的商品客观事实，系统严禁凭空补全，且不可通过点击「人工确认」绕过，必须录入真实检测或包装数值后方可消除。",
+    "allowManualConfirmDismissal": false,
+    "requiredNutritionFields": [
+      "energyKj",
+      "protein",
+      "totalFat",
+      "saturatedFat",
+      "transFat",
+      "carbohydrates",
+      "sugar",
+      "sodium"
+    ]
+  },
+  {
+    "id": "DEMO-HK-ALLERGEN-08",
+    "name": "8类法定致敏物扫描与人工复核",
+    "category": "allergen",
+    "severity": "high",
+    "verificationStatus": "demo_unverified",
+    "verificationLabel": "待核实演示规则",
+    "referenceNote": "参考香港预包装食品 8 类法定致敏物强制披露演示规则（待正式合规核实）。",
+    "description": "自动扫描配料表中的含麸质谷类、奶类、大豆、花生、木本坚果、蛋类、鱼类、甲壳类及亚硫酸盐，核查是否已声明并经人工复核确认。",
+    "allowManualConfirmDismissal": true,
+    "allergenGroups": [
+      {
+        "groupId": "milk",
+        "labelCn": "奶类及乳制品",
+        "labelTc": "奶類及乳製品",
+        "labelEn": "Milk & Dairy",
+        "keywords": ["牛乳", "牛奶", "鲜奶", "芝士", "奶油", "稀奶油", "乳清", "乳糖", "炼乳"]
+      },
+      {
+        "groupId": "gluten",
+        "labelCn": "含麸质谷类",
+        "labelTc": "含麩質穀類",
+        "labelEn": "Cereals Containing Gluten",
+        "keywords": ["燕麦", "小麦", "大麦", "黑麦", "麦芽", "麸质"]
+      },
+      {
+        "groupId": "soy",
+        "labelCn": "大豆及大豆制品",
+        "labelTc": "大豆及大豆製品",
+        "labelEn": "Soybeans",
+        "keywords": ["大豆", "豆浆", "豆乳", "卵磷脂"]
+      },
+      {
+        "groupId": "nuts",
+        "labelCn": "木本坚果",
+        "labelTc": "木本堅果",
+        "labelEn": "Tree Nuts",
+        "keywords": ["杏仁", "巴旦木", "核桃", "腰果", "榛子", "开心果", "夏威夷果"]
+      },
+      {
+        "groupId": "peanuts",
+        "labelCn": "花生",
+        "labelTc": "花生",
+        "labelEn": "Peanuts",
+        "keywords": ["花生"]
+      },
+      {
+        "groupId": "eggs",
+        "labelCn": "蛋类及蛋制品",
+        "labelTc": "蛋類及蛋製品",
+        "labelEn": "Eggs",
+        "keywords": ["鸡蛋", "蛋黄", "蛋白粉"]
+      }
+    ]
+  },
+  {
+    "id": "DEMO-HK-TDO-01",
+    "name": "未经证实功效与绝对化广告词核查",
+    "category": "advertising_claim",
+    "severity": "high",
+    "verificationStatus": "demo_unverified",
+    "verificationLabel": "待核实演示规则",
+    "referenceNote": "参考香港《商品说明条例》第362章不良营商手法及广告声称演示词表（待核实）。",
+    "description": "拦截「喝不胖、刮油燃脂、不长肉、抗老、养生防癌、全网销量第一、100%纯天然无添加」等缺乏客观凭证的功效或绝对化宣称。",
+    "allowManualConfirmDismissal": true,
+    "prohibitedTerms": [
+      "喝不胖",
+      "刮油燃脂",
+      "刮油",
+      "燃脂",
+      "不长肉",
+      "减肥",
+      "抗老",
+      "防癌",
+      "养生治病",
+      "全网销量第一",
+      "全网第一",
+      "最顶级",
+      "100%纯天然无添加",
+      "100%纯天然"
+    ]
+  }
+]

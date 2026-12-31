@@ -1,0 +1,53 @@
+[
+  {
+    "id": "eastern_tea",
+    "nameCn": "东方茶韵",
+    "nameEn": "Eastern Tea Heritage",
+    "description": "温润宣纸米白与深松墨绿，搭配衬线标题与克制留白，突出东方当代茶饮气韵。",
+    "palette": {
+      "pageBg": "#FAF8F4",
+      "surfaceBg": "#FFFFFF",
+      "primary": "#16382E",
+      "accent": "#9A7B4F",
+      "textPrimary": "#1A1E1B",
+      "textMuted": "#5D6660",
+      "border": "#E7E2D8"
+    },
+    "typography": "serif_editorial",
+    "cardRadius": "subtle"
+  },
+  {
+    "id": "modern_minimal",
+    "nameCn": "现代极简",
+    "nameEn": "Modern Minimal",
+    "description": "纯白画布与石墨黑高对比网格，硬朗线框与无衬线几何排版，呈现中环买手店质感。",
+    "palette": {
+      "pageBg": "#FFFFFF",
+      "surfaceBg": "#F9FAFB",
+      "primary": "#14171A",
+      "accent": "#2E5A4C",
+      "textPrimary": "#111315",
+      "textMuted": "#5E646C",
+      "border": "#E4E7EB"
+    },
+    "typography": "sans_architectural",
+    "cardRadius": "sharp"
+  },
+  {
+    "id": "botanical_fresh",
+    "nameCn": "清新森系",
+    "nameEn": "Botanical Fresh",
+    "description": "浅雾鼠尾草底色搭配苔藓绿主色，圆润轻盈的商品展架，适配年轻轻食与果茶客群。",
+    "palette": {
+      "pageBg": "#F2F6F3",
+      "surfaceBg": "#FFFFFF",
+      "primary": "#215341",
+      "accent": "#4F8A6E",
+      "textPrimary": "#172620",
+      "textMuted": "#52695F",
+      "border": "#D8E5DD"
+    },
+    "typography": "organic_soft",
+    "cardRadius": "soft"
+  }
+]

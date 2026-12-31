@@ -1,0 +1,28 @@
+{
+  "name": "brandbridge-workbench",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "BrandBridge — Cross-border HK Compliance, Cultural Localization & JSON Storefront Workbench (Phase 1 Prototype)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc -p tsconfig.test.json && node -e \"require('fs').writeFileSync('.tmp-test-build/package.json', JSON.stringify({type:'commonjs'}))\" && node --test .tmp-test-build/tests/phase15-acceptance.test.js"
+  },
+  "dependencies": {
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.9",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.0.9",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0"
+  }
+}

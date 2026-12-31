@@ -1,0 +1,45 @@
+{
+  "themeId": "eastern_tea",
+  "defaultLocale": "tc",
+  "paletteOverride": {
+    "pageBg": "#FAF8F4",
+    "surfaceBg": "#FFFFFF",
+    "primary": "#16382E",
+    "accent": "#9A7B4F",
+    "textPrimary": "#1A1E1B",
+    "textMuted": "#5D6660",
+    "border": "#E7E2D8"
+  },
+  "announcementBar": {
+    "enabled": true,
+    "textTc": "香港本地冷鏈配送｜買滿 HK$180 免運費｜沙盒預覽商店（無真實收款）",
+    "textEn": "Chilled HK Local Delivery | Free Shipping on orders of HK$180 or more | Sandbox Preview Store"
+  },
+  "hero": {
+    "badgeTc": "香港首發系列",
+    "badgeEn": "Hong Kong Debut Collection",
+    "titleTc": "山霧初採，冷萃當代東方茶韻",
+    "titleEn": "High-Mountain Mist, Cold-Brewed Contemporary Eastern Tea",
+    "subtitleTc": "專注高海拔原葉 12 小時低溫慢萃與低負擔東方茶拿鐵，每一瓶均附完整營養標示與致敏物提示。",
+    "subtitleEn": "12-hour slow cold-brewed high-mountain leaves and contemporary tea lattes, transparently labeled for Hong Kong.",
+    "ctaTc": "探索茶飲系列",
+    "ctaEn": "Explore Collection",
+    "imageUrl": "/assets/mistleaf/hero-banner.jpg"
+  },
+  "sections": {
+    "showFeaturedSpotlight": true,
+    "showComplianceTrustBar": true,
+    "showNutritionAndAllergenBadges": true,
+    "showPdpoFooter": true
+  },
+  "featuredProductId": "ML-005",
+  "hideComplianceBlockedProducts": true,
+  "footer": {
+    "privacyTitleTc": "私隱政策聲明（PDPO 參考範本）",
+    "privacyTitleEn": "Privacy Policy Statement (PDPO Reference)",
+    "privacyBodyTc": "本商店遵循香港《個人資料（私隱）條例》（第486章）原則，所收集的聯絡及送貨資料僅用於模擬訂單演示，不會作未經授權之第三方轉移。",
+    "privacyBodyEn": "Following Hong Kong PDPO (Cap. 486) principles, contact and delivery fields entered here are strictly for local sandbox checkout simulation and are never transmitted externally.",
+    "returnPolicyTc": "冷鏈飲品如於收貨時出現包裝破損或品質異常，請於 24 小時內聯絡客戶服務安排更換或退款（演示條款）。",
+    "returnPolicyEn": "For chilled beverages arriving damaged, contact customer care within 24 hours for replacement or refund (demo policy)."
+  }
+}

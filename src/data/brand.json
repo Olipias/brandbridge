@@ -1,0 +1,22 @@
+{
+  "id": "brand-mistleaf-001",
+  "nameCn": "山雾茶研",
+  "nameTc": "山霧茶研",
+  "nameEn": "Mistleaf Tea Studio",
+  "positioning": "现代东方精品茶饮品牌",
+  "taglineCn": "山雾初采，低温冷萃当代东方好茶",
+  "taglineTc": "山霧初採，冷萃當代東方茶韻",
+  "taglineEn": "High-Mountain Mist, Cold-Brewed Contemporary Eastern Tea",
+  "storyCn": "山雾茶研创立于杭州，专注高海拔单丛与乌龙低温冷萃，以及低糖东方特调茶拿铁。现计划将品牌核心瓶装茶饮与单品咖啡豆正式引入中国香港市场。",
+  "storyTc": "山霧茶研專注高海拔原葉低溫冷萃與當代東方特調茶飲，以克制配方呈現清雅茶韻，現正式登陸香港，提供本地冷鏈直送體驗。",
+  "storyEn": "Mistleaf Tea Studio crafts slow cold-brewed high-mountain oolongs and contemporary Eastern tea lattes with restrained sweetness, now arriving in Hong Kong with chilled local delivery.",
+  "logoUrl": "/assets/mistleaf/logo.svg",
+  "heroImageUrl": "/assets/mistleaf/hero-banner.jpg",
+  "originMarket": "中国内地",
+  "targetMarket": "中国香港",
+  "brandPrimaryColor": "#16382E",
+  "brandSecondaryColor": "#D8C8AE",
+  "contactEmail": "hello@mistleaf-studio.hk",
+  "instagramHandle": "@mistleaf.hk",
+  "freeShippingThresholdHkd": 180
+}

@@ -1,0 +1,5 @@
+# Cloudflare Pages deployment configuration (Phase 2 ready)
+# Deploy manually via: npm run build && npx wrangler pages deploy dist
+name = "brandbridge-workbench"
+compatibility_date = "2026-12-24"
+pages_build_output_dir = "dist"
