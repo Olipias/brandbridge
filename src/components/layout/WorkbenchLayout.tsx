@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { useWorkspace } from '../../store/WorkspaceContext';
 import type { WorkbenchPageId } from '../../types/domain';
+import { resolveAssetUrl } from '../../utils/assetUrl';
 
 interface NavItem {
   id: WorkbenchPageId;
@@ -73,7 +74,7 @@ export const WorkbenchLayout: React.FC<WorkbenchLayoutProps> = ({
       <div className="flex h-14 items-center justify-between border-b border-[#E3E6E3] px-4">
         <div className="flex min-w-0 items-center gap-2.5">
           <img
-            src={state.brand.logoUrl}
+            src={resolveAssetUrl(state.brand.logoUrl, '/assets/mistleaf/logo.svg')}
             alt="BrandBridge 品牌标识"
             width={28}
             height={28}

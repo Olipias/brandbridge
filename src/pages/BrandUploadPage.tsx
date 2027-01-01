@@ -11,6 +11,7 @@ import { parseUploadedFile } from '../engine/fileImportParser';
 import { useWorkspace } from '../store/WorkspaceContext';
 import { formatTimeShort } from '../components/ui/Badges';
 import type { WorkbenchPageId } from '../types/domain';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
 interface BrandUploadPageProps {
   onNavigate: (page: WorkbenchPageId) => void;
@@ -178,7 +179,7 @@ export const BrandUploadPage: React.FC<BrandUploadPageProps> = ({ onNavigate }) 
                 <li key={asset.id} className="flex items-start gap-3 px-4 py-3">
                   {asset.previewUrl ? (
                     <img
-                      src={asset.previewUrl}
+                      src={resolveAssetUrl(asset.previewUrl)}
                       alt={asset.name}
                       width={40}
                       height={40}
@@ -364,7 +365,7 @@ export const BrandUploadPage: React.FC<BrandUploadPageProps> = ({ onNavigate }) 
                 <div className="text-[11px] text-[#535E58]">品牌 Logo</div>
                 <div className="mt-2 flex items-center gap-3">
                   <img
-                    src={state.brand.logoUrl}
+                    src={resolveAssetUrl(state.brand.logoUrl, '/assets/mistleaf/logo.svg')}
                     alt="当前品牌 Logo"
                     width={52}
                     height={52}
@@ -391,7 +392,7 @@ export const BrandUploadPage: React.FC<BrandUploadPageProps> = ({ onNavigate }) 
                   </button>
                 </div>
                 <img
-                  src={state.brand.heroImageUrl}
+                  src={resolveAssetUrl(state.brand.heroImageUrl, '/assets/mistleaf/hero-banner.jpg')}
                   alt="山雾茶研首页主视觉"
                   width={480}
                   height={160}

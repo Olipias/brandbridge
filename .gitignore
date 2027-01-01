@@ -1,5 +1,7 @@
 node_modules/
 dist/
+dist-offline/
+BrandBridge_离线录屏版.html
 .tmp-test-build/
 .DS_Store
 *.local

@@ -21,6 +21,7 @@ import {
 } from '../components/ui/Badges';
 import { STOREFRONT_THEMES, useWorkspace } from '../store/WorkspaceContext';
 import type { WorkbenchPageId } from '../types/domain';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
 interface OverviewPageProps {
   onNavigate: (page: WorkbenchPageId) => void;
@@ -90,7 +91,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ onNavigate, onOpenSt
       <section className="flex flex-col justify-between gap-4 rounded-lg border border-[#E3E6E3] bg-white p-5 sm:flex-row sm:items-center">
         <div className="flex items-start gap-3.5">
           <img
-            src={state.brand.logoUrl}
+            src={resolveAssetUrl(state.brand.logoUrl, '/assets/mistleaf/logo.svg')}
             alt={state.brand.nameCn}
             width={44}
             height={44}
@@ -275,7 +276,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ onNavigate, onOpenSt
                   <div className="flex items-start justify-between gap-2.5">
                     <div className="flex min-w-0 items-center gap-2.5">
                       <img
-                        src={product.image}
+                        src={resolveAssetUrl(product.image, '/assets/mistleaf/cold-brew-oolong.jpg')}
                         alt={product.name}
                         width={40}
                         height={40}
@@ -340,7 +341,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ onNavigate, onOpenSt
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-2.5">
                           <img
-                            src={product.image}
+                            src={resolveAssetUrl(product.image, '/assets/mistleaf/cold-brew-oolong.jpg')}
                             alt={product.name}
                             width={36}
                             height={36}

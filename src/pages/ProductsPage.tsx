@@ -24,6 +24,7 @@ import type {
   ProductListingStatus,
   WorkbenchPageId,
 } from '../types/domain';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
 interface ProductsPageProps {
   onNavigate: (page: WorkbenchPageId) => void;
@@ -272,7 +273,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ onNavigate }) => {
             >
               <div className="flex items-start gap-3">
                 <img
-                  src={product.image}
+                  src={resolveAssetUrl(product.image, '/assets/mistleaf/cold-brew-oolong.jpg')}
                   alt={product.name}
                   width={52}
                   height={52}
@@ -404,7 +405,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({ onNavigate }) => {
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
                         <img
-                          src={product.image}
+                          src={resolveAssetUrl(product.image, '/assets/mistleaf/cold-brew-oolong.jpg')}
                           alt={product.name}
                           width={44}
                           height={44}

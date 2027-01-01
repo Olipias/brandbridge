@@ -1,7 +1,8 @@
 # BrandBridge（港桥智店）— 跨境品牌入港合规预检与双语建站智能体
 
-> **在线体验地址（Cloudflare Pages）**：https://brandbridge-hk.pages.dev/  
-> **独立双语顾客网店预览**：https://brandbridge-hk.pages.dev/?view=store
+> **在线体验地址 1（GitHub Pages · 直连镜像）**：https://olipias.github.io/brandbridge/  
+> **在线体验地址 2（Cloudflare Pages · 香港节点）**：https://brandbridge-hk.pages.dev/  
+> **独立双语顾客网店预览**：https://olipias.github.io/brandbridge/?view=store
 
 面向计划进入中国香港市场的内地中小食饮与文创品牌的「合规预审 + 文化转译 + JSON 驱动双语建站 + 自然语言经营」商业 SaaS 原型。本项目服务于首届香港「智赋香江」AI 智能体应用大赛。
 

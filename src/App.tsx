@@ -74,18 +74,26 @@ const BrandBridgeAppShell: React.FC = () => {
   }, []);
 
   const navigateWorkbench = useCallback((page: WorkbenchPageId) => {
-    const url = new URL(window.location.href);
-    url.searchParams.delete('view');
-    url.searchParams.set('page', page);
-    window.history.pushState({}, '', url.toString());
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('view');
+      url.searchParams.set('page', page);
+      window.history.pushState({}, '', url.toString());
+    } catch {
+      // Ignore history pushState restrictions on local file:// protocol
+    }
     setRoute({ view: 'workbench', page });
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
   const openStandaloneStore = useCallback(() => {
-    const url = new URL(window.location.href);
-    url.searchParams.set('view', 'store');
-    window.history.pushState({}, '', url.toString());
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set('view', 'store');
+      window.history.pushState({}, '', url.toString());
+    } catch {
+      // Ignore history pushState restrictions on local file:// protocol
+    }
     setRoute((prev) => ({ ...prev, view: 'store' }));
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);

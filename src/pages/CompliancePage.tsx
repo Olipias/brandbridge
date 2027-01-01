@@ -49,6 +49,7 @@ import type {
   RuleSourceId,
   WorkbenchPageId,
 } from '../types/domain';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
 interface CompliancePageProps {
   onNavigate: (page: WorkbenchPageId) => void;
@@ -1198,7 +1199,7 @@ export const CompliancePage: React.FC<CompliancePageProps> = ({ onNavigate }) =>
             </div>
             <div className="max-h-[75vh] overflow-y-auto bg-[#FAFBF9] p-4">
               <img
-                src={previewPhoto.url}
+                src={resolveAssetUrl(previewPhoto.url)}
                 alt={previewPhoto.label}
                 className="mx-auto max-h-[68vh] w-auto rounded border border-[#E3E6E3] object-contain"
               />

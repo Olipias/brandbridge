@@ -1,11 +1,18 @@
+declare global {
+  interface Window {
+    __BRANDBRIDGE_INLINE_ASSETS__?: Record<string, string>;
+  }
+}
+
 /**
- * Resolves public local asset paths cleanly across Vite base URLs,
- * rejecting dead blob: URLs that cannot survive reloads/tabs.
+ * Resolves public local asset paths cleanly across Vite base URLs (/, /brandbridge/, ./)
+ * AND offline single-file HTML builds (window.__BRANDBRIDGE_INLINE_ASSETS__),
+ * while rejecting dead blob: URLs that cannot survive reloads/tabs.
  */
-export function resolveAssetUrl(rawUrl: string | undefined | null, fallbackUrl: string): string {
+export function resolveAssetUrl(rawUrl: string | undefined | null, fallbackUrl = ''): string {
   const candidate = (rawUrl ?? '').trim();
   if (!candidate || candidate.startsWith('blob:')) {
-    return normalizePublicPath(fallbackUrl);
+    return fallbackUrl ? normalizePublicPath(fallbackUrl) : '';
   }
   if (
     candidate.startsWith('data:') ||
@@ -18,13 +25,29 @@ export function resolveAssetUrl(rawUrl: string | undefined | null, fallbackUrl: 
 }
 
 function normalizePublicPath(pathStr: string): string {
-  const clean = pathStr.replace(/^\.\//, '');
-  const metaEnv = (import.meta as unknown as { env?: { BASE_URL?: string } }).env;
-  const base = (metaEnv?.BASE_URL ?? '/').replace(/\/+$/, '');
-  if (clean.startsWith('/')) {
-    return `${base}${clean}`;
+  if (!pathStr) return '';
+  if (
+    pathStr.startsWith('data:') ||
+    pathStr.startsWith('http://') ||
+    pathStr.startsWith('https://')
+  ) {
+    return pathStr;
   }
-  return `${base}/${clean}`;
+
+  const clean = pathStr.replace(/^\.\//, '');
+  const canonicalKey = clean.startsWith('/') ? clean : `/${clean}`;
+
+  if (typeof window !== 'undefined' && window.__BRANDBRIDGE_INLINE_ASSETS__?.[canonicalKey]) {
+    return window.__BRANDBRIDGE_INLINE_ASSETS__[canonicalKey];
+  }
+
+  const metaEnv = (import.meta as unknown as { env?: { BASE_URL?: string } }).env;
+  const rawBase = metaEnv?.BASE_URL ?? '/';
+  if (rawBase === './' || rawBase === '.') {
+    return `.${canonicalKey}`;
+  }
+  const base = rawBase.replace(/\/+$/, '');
+  return `${base}${canonicalKey}`;
 }
 
 export function buildAssetFallbackChain(
